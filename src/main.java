@@ -3,8 +3,10 @@ import java.util.Arrays;
 
 public class main {
     public static void main(String[] args) {
-        ArrayList<String> stringToTest = new ArrayList<>(Arrays.asList("advanced algorithms","abcdeca","abba","abcde","accdcb","alligator","College Of Charleston"));
-        ArrayList<String> resultString = new ArrayList<>(Arrays.asList("advda","acdca","abba","a","ccc","alla","olegelo"));
+
+        //in some tests when max(val1,val2) where val1 = val2, val1 will always be selected
+        ArrayList<String> stringToTest = new ArrayList<>(Arrays.asList("testing","advanced algorithms","abcdeca","abba","abcde","accdcb","alligator","College Of Charleston"));
+        ArrayList<String> resultString = new ArrayList<>(Arrays.asList("tet","advda","acdca","abba","a","ccc","alla","olegelo"));
         if(stringToTest.size() != resultString.size()) {
             System.out.printf("Length Mismatch in String (%d) and Result Lists (%d)", stringToTest.size(),resultString.size());
             System.exit(1);
