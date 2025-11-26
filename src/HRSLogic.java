@@ -10,7 +10,7 @@ public class HRSLogic {
         table = new DPTable(string.length(),string.length());
     }
 
-    public void enactTableFillingLogic(){
+    public void fillTable(){
         //table fill direction:
         //j=0, but increments every loop until j>=n (MAIN LOOP)
         //start at i=n-1 always that decrements until <0,
@@ -49,10 +49,15 @@ public class HRSLogic {
         return table.toString();
     }
 
-    public String enactSequenceRecoveryLogic(){
+    public String recoverSequence(){
+        return recoverSequence(0,string.length()-1); //this is if i and j correspond to the entire string
+    }
+
+    //if the goal is to perform this on a substring using the same table
+    public String recoverSequence(int subStrLeft, int subStrRight){
         //start at i=0, j = n-1
         StringBuilder result = new StringBuilder();
-        TableElement elem = table.get(0,string.length()-1);
+        TableElement elem = table.get(subStrLeft,subStrRight);
         while(!elem.isBaseCase()){
             //if the pointer from elem is diagonal
             int i = elem.getThisCoord().i();
@@ -82,17 +87,17 @@ public class HRSLogic {
     public String toString() {
         String tableStr = table.toString();
         String[] tableStrArr = tableStr.split("\n");
-        StringBuilder leftStr = new StringBuilder();
+        StringBuilder leftStrWArray = new StringBuilder();
         int strIndex = 0;
         for (String s : tableStrArr) {
-            leftStr.append(string.charAt(strIndex)).append(s).append("\n");
+            leftStrWArray.append(string.charAt(strIndex)).append(s).append("\n");
             strIndex++;
         }
 
-        StringBuilder rightStr = new StringBuilder();
-        rightStr.append(String.join("  ", string.split("")));
+        StringBuilder topString = new StringBuilder(" ");
+        topString.append(String.join("  ", string.split("")));
 
 
-        return String.format("String: \"%s\"\n %s\n%s", string, rightStr, leftStr);
+        return String.format("String: \"%s\"\n %s\n%s", string, topString, leftStrWArray);
     }
 }
