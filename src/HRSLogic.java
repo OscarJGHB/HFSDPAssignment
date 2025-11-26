@@ -1,4 +1,3 @@
-import static java.lang.Math.max;
 
 
 public class HRSLogic {
@@ -21,12 +20,10 @@ public class HRSLogic {
                if(i>j){
                    table.fillSpot(TableElement.makeBaseCaseElem(0,i,j));
                }
-
                //base case i=j
                else if(i==j){
                    table.fillSpot(TableElement.makeBaseCaseElem(1,i,j));
                }
-
                //non base case but not equal
                else if(string.charAt(i)!=string.charAt(j)){
                    //choose between left or bottom

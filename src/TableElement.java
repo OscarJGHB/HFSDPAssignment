@@ -1,4 +1,3 @@
-import javafx.scene.control.Tab;
 
 public class TableElement {
     public record Coordinate(int i, int j) {}
